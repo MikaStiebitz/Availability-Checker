@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Copy } from "@/components/icons";
+import Snippet from "@/components/Snippet";
+import Tabs from "@/components/Tabs";
 
 const TOOLS: [string, string][] = [
-  ["check_names", "Check a whole shortlist at once and get a ranking back"],
-  ["check_name", "Full check of one name"],
+  ["start_naming", "How strong names are built, plus a fresh draw of words to think with"],
+  ["check_names", "Screen up to 25 names at once and get a ranking"],
+  ["check_name", "Every check for one name"],
   ["check_domains", "Domain availability per TLD"],
-  ["suggest_domains", "Free alternative domains"],
+  ["suggest_domains", "Another address for a name you want to keep"],
   ["check_app_stores", "App Store and Google Play"],
-  ["check_github", "GitHub handle and repo name collisions"],
+  ["check_github", "GitHub handle and repository collisions"],
   ["check_web", "Exact-phrase web search"],
-  ["trademark_links", "DPMA, EUIPO, TMview, WIPO"],
+  ["trademark_links", "DPMA, EUIPO, TMview and WIPO searches"],
 ];
 
 interface Client {
@@ -118,92 +120,67 @@ const CLIENTS: Client[] = [
   },
 ];
 
-const PROMPT = "Use namevet to check these names and rank them: Assay, Plumb, Tidepool. Then show trademark links for the best two.";
+const PROMPT = "Name my product with namevet: a habit tracker that forgives missed days. Screen your best candidates and show me the top five.";
 
 export default function McpSection() {
   const [origin, setOrigin] = useState("https://your-domain.com");
   const [active, setActive] = useState(CLIENTS[0].id);
   const [auth, setAuth] = useState(false);
-  const [copied, setCopied] = useState("");
   useEffect(() => setOrigin(window.location.origin), []);
 
   const url = `${origin}/mcp`;
   const client = CLIENTS.find((c) => c.id === active)!;
   const code = client.code?.(url, auth);
 
-  async function copy(text: string, id: string) {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(id);
-      setTimeout(() => setCopied(""), 1500);
-    } catch {}
-  }
-
   return (
-    <section id="mcp" className="panel mcp">
-      <div className="panel-head">
-        <h2>Connect your AI agent</h2>
-        <span className="muted">MCP · Streamable HTTP · {url}</span>
-      </div>
-      <p className="muted">Pick your tool, copy the snippet, then ask the agent to check a list of names.</p>
+    <>
+      <section className="block" aria-labelledby="mcp">
+        <h2 id="mcp">Connect over MCP</h2>
+        <p>
+          Streamable HTTP at <code>{url}</code>
+        </p>
 
-      <div className="tabs" role="tablist" aria-label="Agent">
-        {CLIENTS.map((c) => (
-          <button
-            key={c.id}
-            role="tab"
-            aria-selected={c.id === active}
-            className={c.id === active ? "tab on" : "tab"}
-            onClick={() => setActive(c.id)}
-          >
-            {c.label}
-          </button>
-        ))}
-      </div>
+        <Tabs id="client" label="Agent" items={CLIENTS} active={active} onChange={setActive} />
 
-      <div className="guide" role="tabpanel">
-        {client.where && <p className="small muted">{client.where}</p>}
-        {client.steps && (
-          <ol className="steps">
-            {client.steps.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ol>
-        )}
-        {code && (
-          <div className="pre">
-            <pre>{code}</pre>
-            <button className="btn icon" onClick={() => copy(code, "code")} aria-label="Copy snippet">
-              <Copy /> {copied === "code" ? "Copied" : "Copy"}
-            </button>
-          </div>
-        )}
-        {client.note && <p className="small muted">{client.note}</p>}
-        {client.id !== "claude-web" && (
-          <label className="check">
-            <input type="checkbox" checked={auth} onChange={(e) => setAuth(e.target.checked)} />
-            My server sets <code>MCP_AUTH_TOKEN</code> (adds the bearer header)
-          </label>
-        )}
-      </div>
+        <div className="panel" role="tabpanel" id="client-panel" aria-labelledby={`client-${active}`}>
+          {client.where && <p className="hint">{client.where}</p>}
+          {client.steps && (
+            <ol className="steps">
+              {client.steps.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ol>
+          )}
+          {code && <Snippet code={code} label="snippet" />}
+          {client.note && <p className="hint">{client.note}</p>}
+          {client.id !== "claude-web" && (
+            <label className="check">
+              <input type="checkbox" checked={auth} onChange={(e) => setAuth(e.target.checked)} />
+              My server sets <code>MCP_AUTH_TOKEN</code>
+            </label>
+          )}
+        </div>
 
-      <h3 className="sub-h">Then ask</h3>
-      <div className="pre">
-        <pre className="wrap">{PROMPT}</pre>
-        <button className="btn icon" onClick={() => copy(PROMPT, "prompt")} aria-label="Copy prompt">
-          <Copy /> {copied === "prompt" ? "Copied" : "Copy"}
-        </button>
-      </div>
+        <h3>Then ask</h3>
+        <Snippet code={PROMPT} label="prompt" wrap />
+      </section>
 
-      <h3 className="sub-h">Tools</h3>
-      <ul className="toollist">
-        {TOOLS.map(([n, d]) => (
-          <li key={n}>
-            <code>{n}</code>
-            <span className="muted">{d}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
+      <section className="block" aria-labelledby="tools">
+        <h2 id="tools">Tools</h2>
+        <dl className="toollist">
+          {TOOLS.map(([n, d]) => (
+            <div key={n}>
+              <dt>
+                <code>{n}</code>
+              </dt>
+              <dd>{d}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="hint">
+          Clients with prompt support also get <code>name_product</code>.
+        </p>
+      </section>
+    </>
   );
 }

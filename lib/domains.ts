@@ -15,8 +15,23 @@ export interface DomainResult {
 
 export const DEFAULT_TLDS = ["com", "de", "app", "io", "co", "dev", "ai", "net", "org", "eu"];
 
-// Registries that don't appear in rdap.org's bootstrap but run their own RDAP.
+/** Smaller set for screening many generated names at once. */
+export const SCREEN_TLDS = ["com", "de", "app", "io"];
+
+export const isTld = (t: string) => /^[a-z]{2,24}$/.test(t);
+
+/** Accepts ".com" or "COM", drops anything that is not a plain TLD. */
+export function cleanTlds(input: string[] | undefined, fallback = DEFAULT_TLDS): string[] {
+  const out = [...new Set((input ?? []).map((t) => t.trim().toLowerCase().replace(/^\./, "")).filter(isTld))].slice(0, 20);
+  return out.length ? out : fallback;
+}
+
+// Asking the registry directly also keeps the big TLDs out of rdap.org's rate limit.
 const RDAP_OVERRIDES: Record<string, string> = {
+  com: "https://rdap.verisign.com/com/v1/domain/",
+  net: "https://rdap.verisign.com/net/v1/domain/",
+  app: "https://pubapi.registry.google/rdap/domain/",
+  dev: "https://pubapi.registry.google/rdap/domain/",
   de: "https://rdap.denic.de/domain/",
 };
 

@@ -1,9 +1,10 @@
 import { checkDomain, type DomainResult } from "./domains";
 import { pmap, toLabel } from "./util";
 
-const ALT_TLDS = ["com", "de", "app", "io", "co", "dev", "ai", "net", "org", "eu", "xyz", "me"];
-const PREFIXES = ["get", "try", "use", "my", "go", "the"];
-const SUFFIXES = ["app", "hq", "hub", "labs", "io", "now", "ly", "kit"];
+const ALT_TLDS = ["com", "de", "app", "io", "co", "dev", "ai", "net", "org", "eu", "so", "sh"];
+// Only forms that read as a sentence ("join Name", "Name app"), the way established products do it.
+const PREFIXES = ["join", "with", "hey"];
+const SUFFIXES = ["app"];
 
 export interface Suggestion extends DomainResult {
   /** Why this was proposed. */
