@@ -62,32 +62,32 @@ export default function SkillSection() {
   }
 
   return (
-    <section className="block" aria-labelledby="skill">
-      <h2 id="skill">Add the naming skill</h2>
-      <p>
-        <code>creative-naming</code> is a single SKILL.md: how strong names are built, what reads as generated, and when to check.
-      </p>
+    <section className="panel mcp" aria-labelledby="skill">
+      <div className="panel-head">
+        <h2 id="skill">Add the naming skill</h2>
+        <span className="muted">creative-naming · SKILL.md</span>
+      </div>
 
       <Tabs id="install" label="Install method" items={TARGETS} active={active} onChange={setActive} />
 
-      <div className="panel" role="tabpanel" id="install-panel" aria-labelledby={`install-${active}`}>
-        <p className="hint">{target.where}</p>
+      <div className="guide" role="tabpanel" id="install-panel" aria-labelledby={`install-${active}`}>
+        <p className="small muted">{target.where}</p>
         <Snippet code={target.code(origin)} label="command" />
-        {target.note && <p className="hint">{target.note}</p>}
-        <div className="actions">
-          <a className="secondary" href="/skill.md" download="SKILL.md">
+        {target.note && <p className="small muted">{target.note}</p>}
+        <div className="row">
+          <a className="btn" href="/skill.md" download="SKILL.md">
             Download SKILL.md
           </a>
-          <button type="button" className="secondary" onClick={copySkill}>
+          <button type="button" className="btn" onClick={copySkill}>
             <Copy /> {copied ? "Copied" : "Copy skill text"}
           </button>
-          <a className="secondary" href="/skill.md" target="_blank" rel="noreferrer">
+          <a className="btn" href="/skill.md" target="_blank" rel="noreferrer">
             Preview
           </a>
         </div>
       </div>
 
-      <h3>Then ask</h3>
+      <h3 className="sub-h">Then ask</h3>
       <Snippet code={PROMPT} label="prompt" wrap />
     </section>
   );

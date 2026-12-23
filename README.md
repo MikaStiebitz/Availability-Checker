@@ -6,9 +6,9 @@
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![MCP](https://img.shields.io/badge/MCP-Streamable_HTTP-14171f)](https://modelcontextprotocol.io)
+[![MCP](https://img.shields.io/badge/MCP-Streamable_HTTP-4338ca)](https://modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Checks need no keys](https://img.shields.io/badge/checks-no_API_keys-f5e663)](#configuration)
+[![Checks need no keys](https://img.shields.io/badge/checks-no_API_keys-5eead4)](#configuration)
 
 **Invent a name nobody has taken.** Describe what you are building; a naming studio comes up with names and checks domains, App Store and Google Play.
 Bring your own list instead, or hand the whole job to your AI agent over MCP.
@@ -29,7 +29,7 @@ Name generators mostly return the same smooth nothing: Lumora, Zenvio, anything 
 
 ## Features
 
-- **Naming studio.** AI-invented names built into the site, with a visible wall of everything it considered. See [below](#the-naming-studio).
+- **Naming studio.** AI-invented names built into the site, which shows what it is brainstorming while you wait. See [below](#the-naming-studio).
 - **Domains.** 10 TLDs per name via RDAP (authoritative), with a DNS fallback for TLDs without RDAP.
 - **Free alternatives.** Tries other TLDs, a few prefixes (`join`, `with`, `hey`) and the `app` suffix, and returns what is free.
 - **App Store and Google Play.** Exact, similar or no match, with the competing listings.
@@ -48,7 +48,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. To invent names, set `ANTHROPIC_API_KEY` in `.env.local` and describe your product. To check names you already have, switch to *Check names I have* and paste them, comma or line separated.
+Open <http://localhost:3000>. To invent names, set `ANTHROPIC_API_KEY` in `.env.local` and describe your product. To check names you already have, switch to *Check* and paste them, comma or line separated.
 
 ## The naming studio
 
@@ -59,7 +59,7 @@ One prompt asking for "20 creative names" gives the average of the internet. The
 3. **Check.** Domains and both app stores answer.
 4. **Second draft.** If fewer than four names are mostly free, the editor sees what was taken and finds other ways in, without bolting on suffixes.
 
-The page shows the wall while it fills, with the cuts and the reasons.
+While you wait, the page shows the names as the brainstorm turns them up.
 
 A round is five or six model calls (`claude-opus-5-6` by default, `NAMING_MODEL` to change it) and takes one to three minutes. Server-side refusal fallbacks are enabled. Without `ANTHROPIC_API_KEY` the page offers a random draw of real words instead, and says so.
 
@@ -179,7 +179,7 @@ or import the repository in Vercel. It needs no build settings. Add `ANTHROPIC_A
 
 ```
 app/            pages, /api routes, the /mcp server and /skill.md
-components/     UI (workbench, ledger, wall, agent setup)
+components/     UI (workbench, ranking, name card, agent setup)
 lib/            studio and naming method; checks: domains, stores, web, trademarks, scoring
 skills/         the creative-naming agent skill
 docs/           banner and screenshot

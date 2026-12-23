@@ -133,54 +133,45 @@ export default function McpSection() {
   const code = client.code?.(url, auth);
 
   return (
-    <>
-      <section className="block" aria-labelledby="mcp">
-        <h2 id="mcp">Connect over MCP</h2>
-        <p>
-          Streamable HTTP at <code>{url}</code>
-        </p>
+    <section className="panel mcp" aria-labelledby="mcp">
+      <div className="panel-head">
+        <h2 id="mcp">Connect your AI agent</h2>
+        <span className="muted">{url}</span>
+      </div>
 
-        <Tabs id="client" label="Agent" items={CLIENTS} active={active} onChange={setActive} />
+      <Tabs id="client" label="Agent" items={CLIENTS} active={active} onChange={setActive} />
 
-        <div className="panel" role="tabpanel" id="client-panel" aria-labelledby={`client-${active}`}>
-          {client.where && <p className="hint">{client.where}</p>}
-          {client.steps && (
-            <ol className="steps">
-              {client.steps.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ol>
-          )}
-          {code && <Snippet code={code} label="snippet" />}
-          {client.note && <p className="hint">{client.note}</p>}
-          {client.id !== "claude-web" && (
-            <label className="check">
-              <input type="checkbox" checked={auth} onChange={(e) => setAuth(e.target.checked)} />
-              My server sets <code>MCP_AUTH_TOKEN</code>
-            </label>
-          )}
-        </div>
+      <div className="guide" role="tabpanel" id="client-panel" aria-labelledby={`client-${active}`}>
+        {client.where && <p className="small muted">{client.where}</p>}
+        {client.steps && (
+          <ol className="steps">
+            {client.steps.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+        )}
+        {code && <Snippet code={code} label="snippet" />}
+        {client.note && <p className="small muted">{client.note}</p>}
+        {client.id !== "claude-web" && (
+          <label className="check">
+            <input type="checkbox" checked={auth} onChange={(e) => setAuth(e.target.checked)} />
+            My server sets <code>MCP_AUTH_TOKEN</code>
+          </label>
+        )}
+      </div>
 
-        <h3>Then ask</h3>
-        <Snippet code={PROMPT} label="prompt" wrap />
-      </section>
+      <h3 className="sub-h">Then ask</h3>
+      <Snippet code={PROMPT} label="prompt" wrap />
 
-      <section className="block" aria-labelledby="tools">
-        <h2 id="tools">Tools</h2>
-        <dl className="toollist">
-          {TOOLS.map(([n, d]) => (
-            <div key={n}>
-              <dt>
-                <code>{n}</code>
-              </dt>
-              <dd>{d}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="hint">
-          Clients with prompt support also get <code>name_product</code>.
-        </p>
-      </section>
-    </>
+      <h3 className="sub-h">Tools</h3>
+      <ul className="toollist">
+        {TOOLS.map(([n, d]) => (
+          <li key={n}>
+            <code>{n}</code>
+            <span className="muted">{d}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

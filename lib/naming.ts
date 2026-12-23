@@ -46,7 +46,6 @@ export const ROUTES = [
 export type RouteId = (typeof ROUTES)[number]["id"];
 export const ROUTE_IDS = ROUTES.map((r) => r.id) as [RouteId, ...RouteId[]];
 
-export const routeLabel = (id: string) => ROUTES.find((r) => r.id === id)?.label ?? id;
 
 export const QUALITY_BAR = [
   "Says a feeling or a behaviour, not the feature list. A name that describes the category is forgettable and hard to own.",

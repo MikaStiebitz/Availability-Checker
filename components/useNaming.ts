@@ -2,9 +2,8 @@
 
 import { useRef, useState } from "react";
 import type { FullCheck } from "@/lib/check";
-import type { Room } from "@/components/Wall";
 import type { Brief, Candidate, Generation } from "@/lib/generate";
-import type { Cut, StudioEvent } from "@/lib/studio";
+import type { StudioEvent } from "@/lib/studio";
 
 export const MAX_CHECK = 25;
 
@@ -22,8 +21,8 @@ export type Stage = Extract<StudioEvent, { type: "stage" }>["stage"];
 
 export interface Studio {
   stage: Stage;
-  rooms: Room[];
-  cut: Cut[];
+  /** Names from the brainstorm, shown while the editor is still at work. */
+  scraps: string[];
 }
 
 const key = (s: string) => s.trim().toLowerCase();
@@ -139,11 +138,9 @@ export function useNaming() {
         for (const line of lines.filter(Boolean)) {
           const ev: Event = JSON.parse(line);
           if (ev.type === "stage") {
-            setStudio((s) => (s ? { ...s, stage: ev.stage } : { stage: ev.stage, rooms: [], cut: [] }));
+            setStudio((s) => ({ scraps: s?.scraps ?? [], stage: ev.stage }));
           } else if (ev.type === "scraps") {
-            setStudio((s) => s && { ...s, rooms: [...s.rooms, { lens: ev.lens, scraps: ev.scraps }] });
-          } else if (ev.type === "cut") {
-            setStudio((s) => s && { ...s, cut: ev.cut });
+            setStudio((s) => s && { ...s, scraps: [...new Set([...s.scraps, ...ev.scraps.map((x) => x.name)])] });
           } else if (ev.type === "candidates") {
             // Appended, not replaced: the studio can send a second round.
             setSource(ev.source);

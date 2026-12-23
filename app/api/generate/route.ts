@@ -13,11 +13,6 @@ const fail = (error: string, status: number) => Response.json({ error }, { statu
 const list = (v: unknown, max: number) =>
   Array.isArray(v) ? v.filter((x): x is string => typeof x === "string").slice(-max).map((x) => x.slice(0, 40)) : [];
 
-/** Whether the generator has a model behind it, so the page can say so before you type. */
-export function GET() {
-  return Response.json({ ai: aiEnabled() });
-}
-
 /** Streams NDJSON: the studio's progress, the names, then one line per finished availability check. */
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
