@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { Inter } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 import Logo from "@/components/Logo";
 
-const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Namevet",
@@ -13,21 +13,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={sans.variable}>
+    <html lang="en" className={inter.variable}>
       <body>
+        <div className="glow" aria-hidden />
         <header className="nav">
           <Link href="/" className="brand">
             <Logo />
             Namevet
           </Link>
           <nav aria-label="Main">
-            <Link href="/">Names</Link>
-            <Link href="/agents">For agents</Link>
+            <Link href="/agents">Use with AI</Link>
           </nav>
         </header>
         {children}
         <footer className="foot">
-          <span>A first screen, not legal advice.</span>
+          <span>Namevet · a first screen, not legal advice</span>
           <Link href="/impressum">Impressum</Link>
         </footer>
       </body>

@@ -18,11 +18,11 @@ export function useCopy() {
 export default function Snippet({ code, label, wrap }: { code: string; label: string; wrap?: boolean }) {
   const { copied, copy } = useCopy();
   return (
-    <div className="snippet">
+    <div className="pre">
       <pre className={wrap ? "wrap" : undefined} tabIndex={0}>
         {code}
       </pre>
-      <button type="button" className="secondary" onClick={() => copy(code)} aria-label={`Copy ${label}`}>
+      <button type="button" className="btn icon" onClick={() => copy(code)} aria-label={`Copy ${label}`}>
         <Copy /> {copied ? "Copied" : "Copy"}
       </button>
     </div>

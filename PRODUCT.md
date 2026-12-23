@@ -22,13 +22,17 @@ Exacting, plain-spoken, a little dry. It reports what it found and says when it 
 
 ## Anti-references
 
-- The generic AI-startup page: indigo-to-teal glow, pill eyebrow above a centred headline,
-  one accent-coloured phrase in the headline, cards inside cards.
+- Walls of text: explanations, method lists or disclaimers that push the tool down the page.
 - Generated names: Latin-ish mashups, -ly / -ify / -io, stock words such as Nova or Lumen.
+
+## Visual identity
+
+Keep the established look: Inter, indigo accent, a faint indigo-to-teal glow, soft rounded
+cards, a centred headline and search box. The owner preferred it over a flat redesign.
 
 ## Design Principles
 
-1. The names are the content. Set them large; keep everything around them quiet.
+1. The names are the content. Say as little as possible around them.
 2. Never state what was not checked. "Unknown" is its own answer, not "taken" or "free".
 3. Ranking first, evidence on demand.
 4. Works without any API key; a key adds AI generation and inline web results.
