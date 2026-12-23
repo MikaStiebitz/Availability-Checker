@@ -1,8 +1,14 @@
 "use client";
 
-import type { Row } from "@/components/useNaming";
+import type { FullCheck } from "@/lib/check";
 import { useCopy } from "@/components/Snippet";
 import { summarize, type NameSummary } from "@/lib/score";
+
+export interface Row {
+  name: string;
+  data?: FullCheck;
+  error?: string;
+}
 
 const STORE: Record<string, [string, string]> = {
   none: ["ok", "clear"],
@@ -28,13 +34,11 @@ export function rank(rows: Row[]) {
 interface Props {
   rows: Row[];
   busy: boolean;
-  status?: string;
   selected?: string;
   onSelect: (name: string) => void;
-  onMore?: () => void;
 }
 
-export default function Ranking({ rows, busy, status, selected, onSelect, onMore }: Props) {
+export default function Ranking({ rows, busy, selected, onSelect }: Props) {
   const { copied, copy } = useCopy();
   // Order only settles once everything is in, so rows never jump while you read them.
   const list = busy ? rows.map((row) => ({ row, s: row.data ? summarize(row.data) : null })) : rank(rows);
@@ -48,17 +52,10 @@ export default function Ranking({ rows, busy, status, selected, onSelect, onMore
   return (
     <section className="panel" aria-label="Ranking">
       <div className="panel-head">
-        <h2>{status ?? "Ranking"}</h2>
-        <div className="head-actions">
-          {onMore && (
-            <button type="button" className="btn icon" onClick={onMore} disabled={busy}>
-              More names
-            </button>
-          )}
-          <button type="button" className="btn icon" onClick={() => copy(text())} disabled={busy}>
-            {copied ? "Copied" : "Copy list"}
-          </button>
-        </div>
+        <h2>{busy ? "Checking availability…" : "Ranking"}</h2>
+        <button type="button" className="btn icon" onClick={() => copy(text())} disabled={busy}>
+          {copied ? "Copied" : "Copy list"}
+        </button>
       </div>
       <div className="table-wrap">
         <table>

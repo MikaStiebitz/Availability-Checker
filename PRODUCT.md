@@ -7,14 +7,17 @@ product
 ## Users
 
 Founders, indie developers and small teams who are about to name a product, app or library.
-They have either a shortlist to screen or a blank page. Some use the web page, others hand the
+Some bring a shortlist to the web page, others hand the whole
 job to a coding agent over MCP. The job: end up with a name that is good, and not already taken.
 
 ## Product Purpose
 
-Namevet invents names and runs the first availability screen for them: domains, Apple App Store,
+Namevet runs the first availability screen for product names: domains, Apple App Store,
 Google Play, web search and trademark register links. Success is a short list of names worth
 taking to the trademark registers.
+
+The website checks names and nothing else: no AI is built into it, and no model API is called.
+Inventing names is the job of the visitor's own agent, helped by the MCP server and the skill.
 
 ## Brand Personality
 
@@ -35,7 +38,7 @@ cards, a centred headline and search box. The owner preferred it over a flat red
 1. The names are the content. Say as little as possible around them.
 2. Never state what was not checked. "Unknown" is its own answer, not "taken" or "free".
 3. Ranking first, evidence on demand.
-4. Works without any API key; a key adds AI generation and inline web results.
+4. Works without any API key; a search key only adds inline web results.
 
 ## Accessibility & Inclusion
 

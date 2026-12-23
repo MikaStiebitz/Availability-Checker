@@ -1,6 +1,5 @@
 /**
- * The naming method, in one place. The web generator (lib/generate.ts), the MCP prompt and
- * the `start_naming` tool all read from here; skills/creative-naming/SKILL.md tells the same
+ * The naming method, in one place. The MCP prompt and the `start_naming` tool read from here; skills/creative-naming/SKILL.md tells the same
  * story in long form for agents that only read files.
  */
 
@@ -43,10 +42,6 @@ export const ROUTES = [
   },
 ] as const;
 
-export type RouteId = (typeof ROUTES)[number]["id"];
-export const ROUTE_IDS = ROUTES.map((r) => r.id) as [RouteId, ...RouteId[]];
-
-
 export const QUALITY_BAR = [
   "Says a feeling or a behaviour, not the feature list. A name that describes the category is forgettable and hard to own.",
   "Heard once, spelled right. One to three syllables; sayable in English and German.",
@@ -77,30 +72,3 @@ export function methodText(): string {
     ...AVOID.map((a) => `- ${a}`),
   ].join("\n");
 }
-
-/**
- * Different people find different names. Each lens is worked on its own, without seeing the
- * others, which is what keeps one habit from colouring the whole list.
- */
-export const LENSES = [
-  {
-    id: "observer",
-    label: "The observer",
-    how: "Picture one particular person at the exact moment this product matters. Where are they, what is on the table, what do they mutter, which small gesture or sound happens? Name from those details, not from the product category.",
-  },
-  {
-    id: "outsider",
-    label: "The outsider",
-    how: "You know nothing about software. You work in the trades and places suggested by the words you are handed, and you explain this thing to a colleague with a word or image from your own working life.",
-  },
-  {
-    id: "talker",
-    label: "The talker",
-    how: "Names come from how people actually speak: sayings, nicknames, in-jokes, playground and kitchen-table words, in English and German. What would a witty friend call it as a joke that then sticks? Bend a saying.",
-  },
-  {
-    id: "ear",
-    label: "The ear",
-    how: "Say everything out loud. Rhythm, rhyme, onomatopoeia, child language, a coinage that is fun to repeat. The sound should behave the way the product feels.",
-  },
-] as const;

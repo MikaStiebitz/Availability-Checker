@@ -18,7 +18,7 @@ function Ext({ href, className, title, children }: { href: string; className?: s
   );
 }
 
-export default function NameCard({ data, story, onLikeThis }: { data: FullCheck; story?: string; onLikeThis?: () => void }) {
+export default function NameCard({ data }: { data: FullCheck }) {
   const [sugg, setSugg] = useState<Suggestion[] | null>(null);
   const [loading, setLoading] = useState(false);
   const s = summarize(data);
@@ -37,18 +37,10 @@ export default function NameCard({ data, story, onLikeThis }: { data: FullCheck;
   return (
     <article className="card">
       <header className="card-head">
-        <div>
-          <h2 className="name">{data.name}</h2>
-          {story && <p className="story">{story}</p>}
-        </div>
+        <h2 className="name">{data.name}</h2>
         <div className="score">
           <span className={`ring ${s.verdict}`}>{s.score}</span>
           <span className="muted">{VERDICT[s.verdict]}</span>
-          {onLikeThis && (
-            <button type="button" className="btn" onClick={onLikeThis}>
-              <Spark /> More like this
-            </button>
-          )}
         </div>
       </header>
 
