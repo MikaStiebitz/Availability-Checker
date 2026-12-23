@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 
 export const metadata: Metadata = {
   title: "Namevet",
-  description: "Invent product names and check domains, app stores, web and trademark registers, in the browser or via MCP.",
+  description: "Check product names against domains, app stores, web and trademark registers, in the browser or via MCP.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

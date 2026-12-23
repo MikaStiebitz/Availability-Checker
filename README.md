@@ -10,26 +10,25 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Checks need no keys](https://img.shields.io/badge/checks-no_API_keys-5eead4)](#configuration)
 
-**Invent a name nobody has taken.** Describe what you are building; a naming studio comes up with names and checks domains, App Store and Google Play.
-Bring your own list instead, or hand the whole job to your AI agent over MCP.
+**Check a name before you fall in love with it.** Domains, App Store, Google Play, web search and trademark registers, for one name or a whole list.
+Use it in the browser, or let your AI agent use it over MCP.
 
-[Quick start](#quick-start) · [The naming studio](#the-naming-studio) · [Use with AI agents](#use-with-ai-agents) · [What it checks](#what-it-checks) · [Deploy](#deploy)
+[Quick start](#quick-start) · [Use with AI agents](#use-with-ai-agents) · [What it checks](#what-it-checks) · [Deploy](#deploy)
 
 </div>
 
 <br>
 
 <p align="center">
-  <img src="docs/screenshot.jpg" alt="Namevet ranking names its studio invented for a tradespeople invoicing app" width="820">
+  <img src="docs/screenshot.jpg" alt="Namevet ranking a list of names by what is still free" width="820">
 </p>
 
 ## Why
 
-Name generators mostly return the same smooth nothing: Lumora, Zenvio, anything with `-ly`. And each candidate then needs a registrar, two app stores, Google and two trademark registers. Namevet does both halves: it works the way a group of people names something, then throws out what is already taken.
+Name generators mostly return the same smooth nothing: Lumora, Zenvio, anything with `-ly`. And each candidate then needs a registrar, two app stores, Google and two trademark registers. Namevet runs those checks in one go and ranks the list. For the names themselves, its skill and MCP server give your own agent a better method.
 
 ## Features
 
-- **Naming studio.** AI-invented names built into the site, which shows what it is brainstorming while you wait. See [below](#the-naming-studio).
 - **Domains.** 10 TLDs per name via RDAP (authoritative), with a DNS fallback for TLDs without RDAP.
 - **Free alternatives.** Tries other TLDs, a few prefixes (`join`, `with`, `hey`) and the `app` suffix, and returns what is free.
 - **App Store and Google Play.** Exact, similar or no match, with the competing listings.
@@ -39,7 +38,7 @@ Name generators mostly return the same smooth nothing: Lumora, Zenvio, anything 
 - **GitHub.** Optional handle and repo-name check for developer tools, via MCP.
 - **Creative naming skill.** The same method as a `SKILL.md` for coding agents.
 - **MCP server.** Nine tools and a `name_product` prompt, including `check_names` for whole lists. Works with Claude, Codex, Gemini CLI, Cursor, VS Code and anything that speaks MCP.
-- **No database.** One Next.js app. Every check works without keys; only inventing names needs one.
+- **No database.** One Next.js app. Every check works without keys.
 
 ## Quick start
 
@@ -48,23 +47,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. To invent names, set `ANTHROPIC_API_KEY` in `.env.local` and describe your product. To check names you already have, switch to *Check* and paste them, comma or line separated.
-
-## The naming studio
-
-One prompt asking for "20 creative names" gives the average of the internet. The studio splits the job the way a team would:
-
-1. **Wall.** Four people brainstorm separately, so no one's habit colours the rest. *The observer* names from the exact moment the product matters, *the outsider* from a trade that has nothing to do with software, *the talker* from how people actually speak (English and German), *the ear* from sound. Each records the chain of associations and takes the third or fourth step, not the first.
-2. **Edit.** An editor strikes most of it, splices and sharpens the rest. Generator-sounding names are also filtered in code (`lib/slop.ts`).
-3. **Check.** Domains and both app stores answer.
-4. **Second draft.** If fewer than four names are mostly free, the editor sees what was taken and finds other ways in, without bolting on suffixes.
-
-While you wait, the page shows the names as the brainstorm turns them up.
-
-A round is five or six model calls (`claude-opus-5-6` by default, `NAMING_MODEL` to change it) and takes one to three minutes. Server-side refusal fallbacks are enabled. Without `ANTHROPIC_API_KEY` the page offers a random draw of real words instead, and says so.
-
-> [!WARNING]
-> Every round spends API credit, and `/api/generate` has no login. The per-IP limit (`GENERATE_LIMIT`, default 5 per 10 minutes) is kept in memory, so it is only a speed bump on serverless. Set a spend limit on the key before you make a deployment public. The product description is sent to Anthropic; mention that in your privacy notice.
+Open <http://localhost:3000>. Paste one name or several, comma or line separated.
 
 ## What it checks
 
@@ -147,20 +130,14 @@ Then ask: *"Invent names for a privacy-first note app. Use creative-naming."*
 ```bash
 curl "http://localhost:3000/api/check?name=Namevet&tlds=com,de,app"
 curl "http://localhost:3000/api/suggest?name=Namevet"
-# streams NDJSON: the studio's progress, the names, one line per check
-curl -N -X POST http://localhost:3000/api/generate -H "content-type: application/json" \
-  -d '{"what":"A habit tracker that forgives missed days","tone":"Warm"}'
 ```
 
 ## Configuration
 
-Only inventing names needs a key. Copy `.env.example` to `.env.local`.
+Everything works without configuration. Copy `.env.example` to `.env.local` to set any of these.
 
 | Variable | Effect |
 |---|---|
-| `ANTHROPIC_API_KEY` | Turns on the naming studio |
-| `NAMING_MODEL` | Model for the studio (default `claude-opus-5-6`) |
-| `GENERATE_LIMIT` | Studio rounds per IP per 10 minutes (default 5) |
 | `GOOGLE_CSE_KEY`, `GOOGLE_CSE_CX` | Inline Google results and result count in the Web section |
 | `BRAVE_API_KEY` | Inline Brave results instead (used if no Google keys) |
 | `GITHUB_TOKEN` | Raises GitHub API limits for `check_github` (unauthenticated: 10 searches per minute) |
@@ -173,14 +150,14 @@ Only inventing names needs a key. Copy `.env.example` to `.env.local`.
 npx vercel
 ```
 
-or import the repository in Vercel. It needs no build settings. Add `ANTHROPIC_API_KEY` to the project for the studio; a round can run a few minutes, so keep Fluid Compute on (`maxDuration` is 300 seconds). The web page and `/api/*` have no authentication, so add rate limiting or protect the deployment if you make it public.
+or import the repository in Vercel. It needs no build settings. The web page and `/api/*` have no authentication, so add rate limiting or protect the deployment if you make it public.
 
 ## Project layout
 
 ```
 app/            pages, /api routes, the /mcp server and /skill.md
-components/     UI (workbench, ranking, name card, agent setup)
-lib/            studio and naming method; checks: domains, stores, web, trademarks, scoring
+components/     UI (checker, ranking, name card, agent setup)
+lib/            checks: domains, stores, web, trademarks, scoring; naming method for MCP
 skills/         the creative-naming agent skill
 docs/           banner and screenshot
 ```
