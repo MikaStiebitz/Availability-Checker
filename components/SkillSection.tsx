@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Copy } from "@/components/icons";
+import Snippet, { useCopy } from "@/components/Snippet";
+import Tabs from "@/components/Tabs";
 
 interface Target {
   id: string;
@@ -11,7 +13,7 @@ interface Target {
   note?: string;
 }
 
-const REPO = "MikaStiebitz/Namevet";
+const REPO = "MikaStiebitz/Availability-Checker";
 
 const TARGETS: Target[] = [
   {
@@ -43,77 +45,50 @@ const TARGETS: Target[] = [
   },
 ];
 
+const PROMPT = "Invent names for a privacy-first note app. Use creative-naming.";
+
 export default function SkillSection() {
   const [origin, setOrigin] = useState("https://your-domain.com");
   const [active, setActive] = useState(TARGETS[0].id);
-  const [copied, setCopied] = useState("");
+  const { copied, copy } = useCopy();
   useEffect(() => setOrigin(window.location.origin), []);
 
   const target = TARGETS.find((t) => t.id === active)!;
-  const code = target.code(origin);
-
-  async function copy(text: string, id: string) {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(id);
-      setTimeout(() => setCopied(""), 1500);
-    } catch {}
-  }
 
   async function copySkill() {
     try {
-      await copy(await (await fetch("/skill.md")).text(), "skill");
+      await copy(await (await fetch("/skill.md")).text());
     } catch {}
   }
 
   return (
-    <section id="skill" className="panel mcp">
-      <div className="panel-head">
-        <h2>Add the naming skill</h2>
-        <span className="muted">creative-naming · SKILL.md</span>
-      </div>
-      <p className="muted">
-        Teaches your agent to invent names that do not read like generated slop (no -ly, -ify, Nova or Lumora-style mashups), then vet
-        them with Namevet before recommending anything. Works best together with the MCP server above.
+    <section className="block" aria-labelledby="skill">
+      <h2 id="skill">Add the naming skill</h2>
+      <p>
+        <code>creative-naming</code> is a single SKILL.md: how strong names are built, what reads as generated, and when to check.
       </p>
 
-      <div className="tabs" role="tablist" aria-label="Install method">
-        {TARGETS.map((t) => (
-          <button key={t.id} role="tab" aria-selected={t.id === active} className={t.id === active ? "tab on" : "tab"} onClick={() => setActive(t.id)}>
-            {t.label}
-          </button>
-        ))}
-      </div>
+      <Tabs id="install" label="Install method" items={TARGETS} active={active} onChange={setActive} />
 
-      <div className="guide" role="tabpanel">
-        <p className="small muted">{target.where}</p>
-        <div className="pre">
-          <pre>{code}</pre>
-          <button className="btn icon" onClick={() => copy(code, "code")} aria-label="Copy command">
-            <Copy /> {copied === "code" ? "Copied" : "Copy"}
-          </button>
-        </div>
-        {target.note && <p className="small muted">{target.note}</p>}
-        <div className="row">
-          <a className="btn" href="/skill.md" download="SKILL.md">
+      <div className="panel" role="tabpanel" id="install-panel" aria-labelledby={`install-${active}`}>
+        <p className="hint">{target.where}</p>
+        <Snippet code={target.code(origin)} label="command" />
+        {target.note && <p className="hint">{target.note}</p>}
+        <div className="actions">
+          <a className="secondary" href="/skill.md" download="SKILL.md">
             Download SKILL.md
           </a>
-          <button className="btn" onClick={copySkill}>
-            <Copy /> {copied === "skill" ? "Copied" : "Copy skill text"}
+          <button type="button" className="secondary" onClick={copySkill}>
+            <Copy /> {copied ? "Copied" : "Copy skill text"}
           </button>
-          <a className="btn" href="/skill.md" target="_blank" rel="noreferrer">
+          <a className="secondary" href="/skill.md" target="_blank" rel="noreferrer">
             Preview
           </a>
         </div>
       </div>
 
-      <h3 className="sub-h">Then ask</h3>
-      <div className="pre">
-        <pre className="wrap">Invent names for a privacy-first note app. Use creative-naming.</pre>
-        <button className="btn icon" onClick={() => copy("Invent names for a privacy-first note app. Use creative-naming.", "prompt")} aria-label="Copy prompt">
-          <Copy /> {copied === "prompt" ? "Copied" : "Copy"}
-        </button>
-      </div>
+      <h3>Then ask</h3>
+      <Snippet code={PROMPT} label="prompt" wrap />
     </section>
   );
 }

@@ -15,25 +15,29 @@ export interface NameSummary {
   github?: { handle: string; repos: string };
 }
 
-const STORE_POINTS: Record<string, number> = { none: 25, similar: 12, exact: 0, error: 0 };
+const STORE_POINTS: Record<string, number> = { none: 25, similar: 12, exact: 0, error: 12 };
 
 export function summarize(c: FullCheck): NameSummary {
   const by = (s: string) => c.domains.filter((d) => d.status === s).map((d) => d.domain);
   const free = by("available");
   const taken = by("taken");
   const unknown = by("unknown");
-  const isFree = (tld: string) => c.domains.some((d) => d.tld === tld && d.status === "available");
+  const statusOf = (tld: string) => c.domains.find((d) => d.tld === tld)?.status;
+  // A lookup that failed is half: we know neither way.
+  const worth = (s?: string) => (s === "available" ? 1 : s === "unknown" ? 0.5 : 0);
 
   const others = c.domains.filter((d) => d.tld !== "com" && d.tld !== "de");
-  const otherShare = others.length ? others.filter((d) => d.status === "available").length / others.length : 0;
-  const domainPts = (isFree("com") ? 22 : 0) + (isFree("de") ? 18 : 0) + Math.round(otherShare * 10);
+  const otherShare = others.length ? others.reduce((n, d) => n + worth(d.status), 0) / others.length : 0;
+  const domainPts = Math.round(worth(statusOf("com")) * 22 + worth(statusOf("de")) * 18 + otherShare * 10);
 
   const [apple, play] = c.stores;
   const score = Math.min(100, domainPts + (STORE_POINTS[apple.verdict] ?? 0) + (STORE_POINTS[play.verdict] ?? 0));
 
   const notes: string[] = [];
-  if (!isFree("com")) notes.push(".com is taken");
-  if (!isFree("de")) notes.push(".de is taken");
+  for (const tld of ["com", "de"]) {
+    if (statusOf(tld) === "taken") notes.push(`.${tld} is taken`);
+    if (statusOf(tld) === "unknown") notes.push(`.${tld} could not be checked`);
+  }
   if (apple.verdict === "exact") notes.push("name already used on the App Store");
   if (play.verdict === "exact") notes.push("name already used on Google Play");
   if (apple.verdict === "error" || play.verdict === "error") notes.push("a store check failed, retry");

@@ -1,77 +1,68 @@
 ---
 name: creative-naming
-description: Invent genuinely creative, memorable names for a product, app, startup, library or brand, and vet them for real availability with the namevet MCP tools. Use whenever the user asks for name ideas, a rebrand, a project or repo name, a domain-worthy name, or "something better than generic AI names". Replaces default LLM naming (Lumora, Nexora, -ly, -ify, Nova) with distinct names that have a story, then checks domains, app stores, GitHub and trademark registers before recommending anything.
+description: Invent names for a product, app, startup, library or brand to the standard of well-known companies, then check real availability with the namevet MCP tools. Use whenever the user asks for name ideas, a rebrand, a project or repo name, or "something better than AI names".
 ---
 
 # Creative naming
 
-Default LLM naming is slop: the same smooth Latin-ish syllables, the same suffixes, the same "inspiring" words. This skill replaces that with a real naming process and an availability check. A name is only recommended after it has been vetted.
+Left to habit, a model names everything the same way: smooth Latin-ish syllables, a startup suffix, an "inspiring" word. People spot it at once. This skill replaces habit with the way strong names are actually built, and recommends nothing it has not checked.
 
-## 1. Brief (ask at most 3 questions, otherwise assume and say so)
+## 1. Brief
 
-- What does it do, and for whom (one sentence)?
-- Tone: playful, serious, technical, warm, premium, rebellious?
-- Constraints: markets and languages (DE, EN, ...), must-have TLD (.com, .de, .dev), app store, GitHub, trademark classes (software is usually 9, 35, 42).
+You need: what it does and for whom, the tone, and hard constraints (languages, must-have TLD, app store, GitHub). Ask at most three questions; otherwise assume and say what you assumed.
 
-## 2. Banned: the slop list
+## 2. How strong names are built
 
-Do not propose, and cut if you catch yourself generating:
+Spread candidates across at least four of these routes.
 
-- **Pseudo-Latin syllable mashups** ending in -a, -o, -ia, -ora, -ova, -ara, -ix, -ex: Lumora, Nuvia, Kelvio, Zenvio, Veridia, Nexora, Avalon-style fillers.
-- **Startup suffixes and prefixes**: -ly, -ify, -io, -ai, -hub, -labs, -ware, -tech, -hq, -kit, get-, try-, use-, my-, the-. Never "rescue" a taken name by bolting one on.
-- **Stock inspirational words**: Nova, Lumen, Luma, Zenith, Apex, Nexus, Vertex, Quantum, Fusion, Synergy, Pulse, Flux, Aura, Orbit, Echo, Atlas, Sage, Prism, Spark, Bloom, Forge, Beacon, Catalyst, Elevate, Vivid.
-- **Adjective + noun compounds with no tension**: Brightloop, Clearpath, Smartflow, Swiftbase.
-- **Vowel-dropping** (Flickr, Tumblr, Handlr style) and random doubled or swapped letters.
-- **Anything that sounds like it came from a generator** and could belong to a bank, a vitamin or a SaaS equally.
+| Route | Move | Seen in |
+|---|---|---|
+| Borrowed word | An everyday, concrete word moved somewhere it has never been, with one quality that fits | Apple, Slack, Notion, Stripe, Ramp, Linear |
+| Far metaphor | A big image from a world far from the product that carries the ambition or feeling | Amazon, Oracle, Caterpillar, Patagonia |
+| Picture compound | Two plain words that make a picture you can draw | Snowflake, Firefox, Mailchimp, Basecamp |
+| Bent word | A real word altered once, for a reason you can say in a sentence | Google (googol), Lego (leg godt), Pinterest |
+| Coined sound | Invented for mouthfeel: hard stops feel quick, soft sounds feel calm; never pseudo-Latin | Kodak, Sonos, Swiffer, Twilio |
+| Origin story | A person, place, myth or in-joke tied to why the thing exists | Nike, Adidas, Haribo, Duolingo |
 
-## 3. Strategies (generate across at least five)
+A name is good enough when it:
 
-1. **Foreign craft word.** A precise term from a trade or field unrelated to software: typography, sailing, forestry, assaying, cartography, glassblowing, beekeeping, cheesemaking. Example direction for a name-vetting tool: words for *testing quality* such as plumb (plumb line), assay (testing metal), touchstone.
-2. **Concrete object or place.** A physical thing with the right behavior, not a feeling. Tidepool, ledger, gantry, windlass, kiln.
-3. **Verb as name.** An action the user does. Short, strong, easy to say in a sentence.
-4. **Borrowed language.** German, Dutch, Finnish, Japanese, Old English. It must be pronounceable and neutral in every target market.
-5. **Tension pair.** Two real words that should not go together but make a picture. Only if the join is surprising, not generic.
-6. **Compressed phrase.** A short phrase from the product's story, reduced to one or two words.
-7. **Sound first.** Choose the consonant texture for the brand (plosives punchy, sibilants smooth), two syllables, stress on the first, then find a word that fits.
-8. **Honest anti-name.** Understated or deliberately plain: a name that is confident enough not to try.
+- says a feeling or a behaviour, not the feature list
+- can be spelled after hearing it once, in one to three syllables, in English and German
+- is surprising for a second, then obviously right
+- has a one-sentence story that does not need the word "evokes"
+- would look at home next to names of products people love
+
+## 3. What reads as generated
+
+- Latin-sounding mashups: Lumora, Nexora, Veridia, Zenvio
+- Tacked-on endings and openers: -ly, -ify, -io, -ai, -hub, -labs, get-, try-
+- The stock shelf: Nova, Lumen, Zenith, Apex, Nexus, Pulse, Flux, Orbit, Echo, Atlas, Spark, Forge, Beacon
+- Adjective plus noun with no tension: Brightpath, Clearflow, Smartbase
+- Dropped vowels, random double letters
 
 ## 4. Process
 
-1. Generate **5 directions x 6-8 names** (about 40). Mix strategies. Write each name with a 3-word rationale.
-2. **Slop filter.** Remove anything on the banned list. Say how many you cut.
-3. **Say-it test.** Cut names that fail any of:
-   - Can someone spell it after hearing it once?
-   - Is it 1-3 syllables?
-   - Is it pronounceable in German and English?
-   - Does it have no bad meaning in the target languages (check homophones)?
-   - Does it still work as a verb or in a sentence ("ship it with ...")?
-4. **Vet the survivors** (up to 25) in one call with the namevet MCP tool `check_names`. Add `github: true` for developer tools or open source. Read the notes, not only the score.
-5. Drop names that are taken in the way that matters to this brief (usually: .com or primary TLD, same-category app listing, popular GitHub repo). A taken .com alone is not fatal if the brief accepts .de, .dev or .app.
-6. If almost everything is taken, **change direction**. Do not add suffixes.
-7. **Shortlist 3-5.** For the top 2-3 call `trademark_links` and give the Nice classes.
+1. If the namevet tools are connected, call `start_naming`. It returns a random draw of words from unrelated trades; follow the associations rather than using them as they are.
+2. Think widely before naming: list the feelings, behaviours and physical images around the product, including ones far from software. Write 40 or more candidates.
+3. Cut hard. Remove anything from section 3, anything you could not defend in a meeting, anything that needs spelling out. The first word that comes to mind is usually taken and usually dull; keep the second or third association. A single dictionary word is almost always taken on domains and app stores, so send surprising two-word pictures, bent words and coinages too. Allow no more than three names per underlying idea.
+4. Check the best 15-25 in one `check_names` call (`github: true` for developer tools). Read the notes, not only the score. `unknown` means the check failed, not that the name is free.
+5. Drop what is taken in the way that matters here: primary domain, an app in the same category, a popular repo. A taken .com alone is not fatal if .de or .app is acceptable.
+6. If nearly everything is taken, change direction. Do not add a suffix. `suggest_domains` is for keeping a name you already love at another address.
+7. Call `trademark_links` for the best two or three.
 
-If the namevet MCP tools are not connected, say so, still do steps 1-3, and ask the user to run the survivors through the namevet web page or connect the MCP server. Never claim a name is available without a tool result.
+Without the tools, say so, do steps 2 and 3, and ask the user to run the survivors through the Namevet web page. Never call a name available without a tool result.
 
 ## 5. Output
 
-For the shortlist, one block per name:
+Three to five names, strongest first:
 
 ```
-Name: Assay
-Strategy: foreign craft word (testing metal for purity)
-Why: it is literally what the tool does, one hard-edged syllable pair
-Vetted: .de free, .dev free, .com taken | App Store clear | GitHub handle free
-Risks: rare word, mispronounced "ass-ay"
-Taglines: "Assay your name." / "Test before you stamp it."
+Heron
+Borrowed word. Waits without fuss, then strikes: a tool for people who review before they ship.
+Free: .app, .de | Taken: .com | App Store: similar names | Google Play: clear
+Watch out: common surname.
 ```
 
-Then:
-- A short list of the strongest rejected names and why (so the user can overrule you).
-- The trademark links and this reminder: scores cover domains, stores and GitHub only; trademark registers and a professional check are still needed before launch.
+Then the best rejected names with the reason (so the user can overrule you), the trademark links, and one line: domain and store checks are not trademark clearance (software is usually Nice classes 9, 35, 42).
 
-## Rules
-
-- Quality over count. Five distinct names beat twenty variations.
-- Never propose a name before vetting it. Never present unvetted names as "available".
-- Never reuse a name from the banned list because it vetted well.
-- Be honest about weak shortlists. "Nothing here is good enough, here is the next direction" is a valid answer.
+Five distinct names beat twenty variations. "Nothing here is good enough, here is the next direction" is a valid answer.

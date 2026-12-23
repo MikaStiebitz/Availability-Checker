@@ -6,39 +6,40 @@
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![MCP](https://img.shields.io/badge/MCP-Streamable_HTTP-4338ca)](https://modelcontextprotocol.io)
+[![MCP](https://img.shields.io/badge/MCP-Streamable_HTTP-14171f)](https://modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Zero API keys](https://img.shields.io/badge/API_keys-none_required-5eead4)](#configuration)
+[![Checks need no keys](https://img.shields.io/badge/checks-no_API_keys-f5e663)](#configuration)
 
-**Vet a product name in seconds.** Domains, App Store, Google Play, web and trademark registers in one check.
-Use it in the browser, or hand a shortlist to your AI agent over MCP.
+**Invent a name nobody has taken.** Describe what you are building; a naming studio comes up with names and checks domains, App Store and Google Play.
+Bring your own list instead, or hand the whole job to your AI agent over MCP.
 
-[Quick start](#quick-start) · [Use with AI agents](#use-with-ai-agents) · [What it checks](#what-it-checks) · [Deploy](#deploy)
+[Quick start](#quick-start) · [The naming studio](#the-naming-studio) · [Use with AI agents](#use-with-ai-agents) · [What it checks](#what-it-checks) · [Deploy](#deploy)
 
 </div>
 
 <br>
 
 <p align="center">
-  <img src="docs/screenshot.jpg" alt="Namevet ranking three names" width="820">
+  <img src="docs/screenshot.jpg" alt="Namevet ranking names its studio invented for a tradespeople invoicing app" width="820">
 </p>
 
 ## Why
 
-Picking a name means opening a registrar, two app stores, Google and two trademark registers, for every candidate. Namevet does the first screen for you: paste a list, get a ranking, and only open the registers for the names that survive.
+Name generators mostly return the same smooth nothing: Lumora, Zenvio, anything with `-ly`. And each candidate then needs a registrar, two app stores, Google and two trademark registers. Namevet does both halves: it works the way a group of people names something, then throws out what is already taken.
 
 ## Features
 
+- **Naming studio.** AI-invented names built into the site, with a visible wall of everything it considered. See [below](#the-naming-studio).
 - **Domains.** 10 TLDs per name via RDAP (authoritative), with a DNS fallback for TLDs without RDAP.
-- **Free alternatives.** Tries other TLDs, prefixes (`get`, `try`, `use`) and suffixes (`app`, `hq`, `labs`) and returns what is free.
+- **Free alternatives.** Tries other TLDs, a few prefixes (`join`, `with`, `hey`) and the `app` suffix, and returns what is free.
 - **App Store and Google Play.** Exact, similar or no match, with the competing listings.
 - **Web.** Exact-phrase search: inline results with a Google or Brave key, deep links without.
 - **Trademark registers.** DPMA, EUIPO, TMview and WIPO links with Nice classes 9, 35 and 42.
-- **Ranking.** A 0-100 score per name, so a list of 25 becomes an ordered shortlist.
+- **Ranking.** A 0-100 score per name, so a list of 25 becomes an ordered shortlist. A lookup that could not be completed is shown as unchecked, not as taken.
 - **GitHub.** Optional handle and repo-name check for developer tools, via MCP.
-- **Creative naming skill.** A Claude Code skill that invents non-generic names and vets them with Namevet.
-- **MCP server.** Eight tools, including `check_names` for whole lists. Works with Claude, Codex, Gemini CLI, Cursor, VS Code and anything that speaks MCP.
-- **No database, no required keys.** One Next.js app, deploys to Vercel in a minute.
+- **Creative naming skill.** The same method as a `SKILL.md` for coding agents.
+- **MCP server.** Nine tools and a `name_product` prompt, including `check_names` for whole lists. Works with Claude, Codex, Gemini CLI, Cursor, VS Code and anything that speaks MCP.
+- **No database.** One Next.js app. Every check works without keys; only inventing names needs one.
 
 ## Quick start
 
@@ -47,7 +48,23 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>, paste one or more names (comma or line separated), press Enter.
+Open <http://localhost:3000>. To invent names, set `ANTHROPIC_API_KEY` in `.env.local` and describe your product. To check names you already have, switch to *Check names I have* and paste them, comma or line separated.
+
+## The naming studio
+
+One prompt asking for "20 creative names" gives the average of the internet. The studio splits the job the way a team would:
+
+1. **Wall.** Four people brainstorm separately, so no one's habit colours the rest. *The observer* names from the exact moment the product matters, *the outsider* from a trade that has nothing to do with software, *the talker* from how people actually speak (English and German), *the ear* from sound. Each records the chain of associations and takes the third or fourth step, not the first.
+2. **Edit.** An editor strikes most of it, splices and sharpens the rest. Generator-sounding names are also filtered in code (`lib/slop.ts`).
+3. **Check.** Domains and both app stores answer.
+4. **Second draft.** If fewer than four names are mostly free, the editor sees what was taken and finds other ways in, without bolting on suffixes.
+
+The page shows the wall while it fills, with the cuts and the reasons.
+
+A round is five or six model calls (`claude-opus-5-6` by default, `NAMING_MODEL` to change it) and takes one to three minutes. Server-side refusal fallbacks are enabled. Without `ANTHROPIC_API_KEY` the page offers a random draw of real words instead, and says so.
+
+> [!WARNING]
+> Every round spends API credit, and `/api/generate` has no login. The per-IP limit (`GENERATE_LIMIT`, default 5 per 10 minutes) is kept in memory, so it is only a speed bump on serverless. Set a spend limit on the key before you make a deployment public. The product description is sent to Anthropic; mention that in your privacy notice.
 
 ## What it checks
 
@@ -69,7 +86,7 @@ Open <http://localhost:3000>, paste one or more names (comma or line separated),
 
 ## Use with AI agents
 
-The MCP endpoint is `/mcp` (Streamable HTTP). Replace `<URL>` with `http://localhost:3000/mcp` or your deployed `https://.../mcp`. The home page shows the same snippets with copy buttons and your own URL filled in.
+The MCP endpoint is `/mcp` (Streamable HTTP). Replace `<URL>` with `http://localhost:3000/mcp` or your deployed `https://.../mcp`. The `/agents` page shows the same snippets with copy buttons and your own URL filled in.
 
 | Agent | Setup |
 |---|---|
@@ -86,28 +103,28 @@ Auth is optional. Set `MCP_AUTH_TOKEN` and the server requires `Authorization: B
 
 Then just ask:
 
-> Use namevet to check these names and rank them: Assay, Plumb, Tidepool. Then show trademark links for the best two.
+> Name my product with namevet: a habit tracker that forgives missed days. Screen your best candidates and show me the top five.
 
 ### Skill: creative naming
 
-[`skills/creative-naming/SKILL.md`](skills/creative-naming/SKILL.md) teaches an agent to invent names that do not read like generated slop (no `-ly`, `-ify`, Nova or Lumora-style mashups), then vet them through Namevet before recommending anything. It works best together with the MCP server above.
+[`skills/creative-naming/SKILL.md`](skills/creative-naming/SKILL.md) teaches an agent six ways strong names are built and what reads as generated, then has it vet candidates through Namevet before recommending anything. It works best together with the MCP server above.
 
 **Install**
 
 ```bash
 # any agent, detects what you have installed
-npx skills add MikaStiebitz/Namevet
+npx skills add MikaStiebitz/Availability-Checker
 
 # Claude Code (all projects)
-curl -fsSL https://raw.githubusercontent.com/MikaStiebitz/Namevet/main/skills/creative-naming/SKILL.md \
+curl -fsSL https://raw.githubusercontent.com/MikaStiebitz/Availability-Checker/main/skills/creative-naming/SKILL.md \
   --create-dirs -o ~/.claude/skills/creative-naming/SKILL.md
 
 # Codex and Gemini CLI
-curl -fsSL https://raw.githubusercontent.com/MikaStiebitz/Namevet/main/skills/creative-naming/SKILL.md \
+curl -fsSL https://raw.githubusercontent.com/MikaStiebitz/Availability-Checker/main/skills/creative-naming/SKILL.md \
   --create-dirs -o ~/.agents/skills/creative-naming/SKILL.md
 ```
 
-A deployed Namevet also serves the file at `/skill.md`, and the home page has copy and download buttons. For project-only use, put it in `.claude/skills/creative-naming/` (Claude Code) or `.agents/skills/creative-naming/` (Codex, Gemini CLI). For Claude Desktop or claude.ai, zip the `creative-naming` folder and upload it under Settings > Capabilities > Skills.
+A deployed Namevet also serves the file at `/skill.md`, and the `/agents` page has copy and download buttons. For project-only use, put it in `.claude/skills/creative-naming/` (Claude Code) or `.agents/skills/creative-naming/` (Codex, Gemini CLI). For Claude Desktop or claude.ai, zip the `creative-naming` folder and upload it under Settings > Capabilities > Skills.
 
 Then ask: *"Invent names for a privacy-first note app. Use creative-naming."*
 
@@ -115,6 +132,7 @@ Then ask: *"Invent names for a privacy-first note app. Use creative-naming."*
 
 | Tool | What it does |
 |---|---|
+| `start_naming` | The naming method plus a random draw of words to think with |
 | `check_names` | **Batch.** Up to 25 names in, ranked result out: score, free and taken domains, store verdicts, notes. `details: true` for full data |
 | `check_name` | Full check of one name |
 | `check_domains` | Availability per TLD |
@@ -129,14 +147,20 @@ Then ask: *"Invent names for a privacy-first note app. Use creative-naming."*
 ```bash
 curl "http://localhost:3000/api/check?name=Namevet&tlds=com,de,app"
 curl "http://localhost:3000/api/suggest?name=Namevet"
+# streams NDJSON: the studio's progress, the names, one line per check
+curl -N -X POST http://localhost:3000/api/generate -H "content-type: application/json" \
+  -d '{"what":"A habit tracker that forgives missed days","tone":"Warm"}'
 ```
 
 ## Configuration
 
-Everything is optional. Copy `.env.example` to `.env.local`.
+Only inventing names needs a key. Copy `.env.example` to `.env.local`.
 
 | Variable | Effect |
 |---|---|
+| `ANTHROPIC_API_KEY` | Turns on the naming studio |
+| `NAMING_MODEL` | Model for the studio (default `claude-opus-5-6`) |
+| `GENERATE_LIMIT` | Studio rounds per IP per 10 minutes (default 5) |
 | `GOOGLE_CSE_KEY`, `GOOGLE_CSE_CX` | Inline Google results and result count in the Web section |
 | `BRAVE_API_KEY` | Inline Brave results instead (used if no Google keys) |
 | `GITHUB_TOKEN` | Raises GitHub API limits for `check_github` (unauthenticated: 10 searches per minute) |
@@ -149,14 +173,14 @@ Everything is optional. Copy `.env.example` to `.env.local`.
 npx vercel
 ```
 
-or import the repository in Vercel. It needs no build settings. The web page and `/api/*` have no authentication, so add rate limiting or protect the deployment if you make it public.
+or import the repository in Vercel. It needs no build settings. Add `ANTHROPIC_API_KEY` to the project for the studio; a round can run a few minutes, so keep Fluid Compute on (`maxDuration` is 300 seconds). The web page and `/api/*` have no authentication, so add rate limiting or protect the deployment if you make it public.
 
 ## Project layout
 
 ```
 app/            pages, /api routes, the /mcp server and /skill.md
-components/     UI (checker, ranking, cards, agent setup guide)
-lib/            checks: domains, stores, web, trademarks, scoring, batch
+components/     UI (workbench, ledger, wall, agent setup)
+lib/            studio and naming method; checks: domains, stores, web, trademarks, scoring
 skills/         the creative-naming agent skill
 docs/           banner and screenshot
 ```
